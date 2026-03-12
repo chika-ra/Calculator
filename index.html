@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Number Converter</title>
+
+<style>
+
+/* Reset */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter', sans-serif;
+}
+
+/* Body */
+
+body{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding-top:80px;
+
+background:url("https://picsum.photos/1600/900") center/cover no-repeat;
+}
+
+/* Navbar (Glass Effect like form) */
+
+.navbar{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:12px 50px;
+
+/* same glass style */
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,0.3);
+
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+
+color:white;
+
+z-index:1000;
+}
+
+.logo{
+font-size:20px;
+font-weight:700;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:15px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#ffc658;
+}
+
+/* Glass container */
+
+.container{
+
+width:420px;
+padding:35px;
+border-radius:18px;
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,255,255,0.3);
+
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+color:white;
+
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+}
+
+/* Tabs */
+
+.tabs{
+display:flex;
+margin-bottom:20px;
+}
+
+.tabs button{
+flex:1;
+padding:10px;
+border:none;
+
+background:rgba(255,255,255,0.2);
+color:white;
+
+cursor:pointer;
+border-radius:8px;
+margin:3px;
+transition:0.3s;
+}
+
+.tabs button:hover{
+background:#ffc658;
+color:black;
+}
+
+/* Input */
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+margin-bottom:20px;
+font-size:16px;
+}
+
+/* Results */
+
+.results{
+background:rgba(0,0,0,0.35);
+padding:15px;
+border-radius:10px;
+}
+
+.results p{
+margin:8px 0;
+font-size:16px;
+}
+
+.results span{
+font-weight:bold;
+color:#ffc658;
+}
+
+/* Footer */
+
+footer{
+
+position:fixed;
+bottom:0;
+width:100%;
+text-align:center;
+padding:12px;
+
+/* glass style same as form */
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+border-top:1px solid rgba(255,255,255,0.3);
+
+color:white;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+<div class="logo">CalTools</div>
+
+<ul class="nav-links">
+<li><a href="#">Home</a></li>
+<li><a href="#">Converter</a></li>
+<li><a href="#">Notes</a></li>
+<li><a href="#">Practice</a></li>
+<li><a href="#">About</a></li>
+</ul>
+
+</nav>
+
+<!-- Converter -->
+
+<div class="container">
+
+<h1>Number Converter</h1>
+
+<div class="tabs">
+<button onclick="mode='decimal'">Decimal</button>
+<button onclick="mode='hex'">Hex</button>
+</div>
+
+<input id="inputNumber" placeholder="Enter number..." oninput="convert()">
+
+<div class="results">
+
+<p>Decimal : <span id="dec"></span></p>
+<p>Binary : <span id="bin"></span></p>
+<p>Octal : <span id="oct"></span></p>
+<p>Hexadecimal : <span id="hex"></span></p>
+
+</div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+<p>© 2026 CalTools | Number System Converter</p>
+
+</footer>
+
+<script>
+
+let mode = "decimal";
+
+function convert(){
+
+let value = document.getElementById("inputNumber").value;
+
+if(value==="") return;
+
+let decimal;
+
+if(mode==="decimal"){
+decimal = parseInt(value);
+}else{
+decimal = parseInt(value,16);
+}
+
+document.getElementById("dec").innerHTML = decimal;
+document.getElementById("bin").innerHTML = decimal.toString(2);
+document.getElementById("oct").innerHTML = decimal.toString(8);
+document.getElementById("hex").innerHTML = decimal.toString(16).toUpperCase();
+
+}
+
+</script>
+
+</body>
+</html>
